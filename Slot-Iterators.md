@@ -31,3 +31,16 @@ while(iterator.hasNext()) {
 }
 return content;
 ```
+
+## Iterator Drawing Canvas
+You can draw inside the menus using the iterator internally without creating an iterator
+by using and calling the method `Content#draw` with it's different variants
+
+quick example below : 
+
+```java
+return Content.builder(capacity)
+	.draw(Direction.RIGHT, new ItemStack(Material.APPLE))
+	.build();
+```
+the example above will fill all the menu with apples
