@@ -261,7 +261,7 @@ class SecondPage extends PageCreator {
 }
 ```
 
-### Next step : creating and opening plain pagination
+#### Next step : creating and opening plain pagination
 ```java
 	Pagination pagination = Pagination.plain(api)
 	.page(0, new FirstPage())
