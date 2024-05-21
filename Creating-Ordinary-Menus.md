@@ -19,8 +19,8 @@ public class Test extends JavaPlugin {
 ```
 
 ### Creating and opening menus
-In Lotus, menus object `PlayerMenu` is not meant to be dealt with when using the API.
-You should stick to using a `MenuCreator`; it's an interface that defines the information created when opening the menus.
+In Lotus, menus object `MenuView` is not meant to be dealt with when using the API.
+You should stick to using a `Menu`; it's an interface that defines the information created when opening the menus.
 
 Here's an example:
 ```java
