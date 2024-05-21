@@ -40,19 +40,19 @@ class Tag implements PageComponent {
 }
 ```
 
-#### Next Step : Creating your page creator
-A page creator is an object that defines how pages are created and displayed
+#### Next Step : Creating your page 
+A page is an object that defines how pages are created and displayed
 by allowing you to edit the data that these pages hold
 example : 
 ```java
-static class PageCreatorExample extends PageCreator {
+static class PageExample extends Page {
 	
 	/**
 	 * @param opener the player who is opening this menu
 	 * @return the title for this menu
 	 */
 	@Override
-	public @NotNull MenuTitle createTitle(MenuData data, Player opener) {
+	public @NotNull MenuTitle createTitle(DataRegistry data, Player opener) {
 		int index = data.getData("index");
 		return MenuTitles.createModern("<green>Page #" + (index+1));
 	}
@@ -62,7 +62,7 @@ static class PageCreatorExample extends PageCreator {
 	 * @return the capacity/size for this menu
 	 */
 	@Override
-	public @NotNull Capacity createCapacity(MenuData data, Player opener) {
+	public @NotNull Capacity createCapacity(DataRegistry data, Player opener) {
 		return Capacity.ofRows(4);
 	}
 	
@@ -74,7 +74,7 @@ static class PageCreatorExample extends PageCreator {
 	 * @return the content of the menu to add (this includes items)
 	 */
 	@Override
-	public @NotNull Content createContent(MenuData data, Player opener, Capacity capacity) {
+	public @NotNull Content createContent(DataRegistry data, Player opener, Capacity capacity) {
 		return Content.builder(capacity)
 		.setButton(0, Button.empty(new ItemStack(Material.APPLE))).build();
 	}
@@ -112,7 +112,7 @@ static class PageCreatorExample extends PageCreator {
 
 ```java
 Pagination pagination = Pagination.auto(api)
-  .creator(new PageCreatorExample())
+  .creator(new PageExample())
   .componentProvider(()-> {
      List<PageComponent> tags = new ArrayList<>();
      for (int i = 0; i < 100; i++)
@@ -133,12 +133,12 @@ try {
 
 ### Plain Pagination
 A plain pagination is a pagination where the user manually adds his own pages , through 
-creating a page-creator for every single page
+creating a page-interface for displaying every single page
 In the example below we will be creating 2 pages manually as follows : 
 
 #### First page >>
 ```java
-class FirstPage extends PageCreator {
+class FirstPage extends Page {
 		
 		/**
 		 * @param opener the player who is opening this menu
@@ -201,14 +201,14 @@ class FirstPage extends PageCreator {
 
 #### Second page >>
 ```java
-class SecondPage extends PageCreator {
+class SecondPage extends Page {
 		
 		/**
 		 * @param opener the player who is opening this menu
 		 * @return the title for this menu
 		 */
 		@Override
-		public @NotNull MenuTitle createTitle(MenuData data, Player opener) {
+		public @NotNull MenuTitle createTitle(DataRegistry data, Player opener) {
 			return MenuTitles.createModern("<blue>Second page");
 		}
 		
@@ -217,7 +217,7 @@ class SecondPage extends PageCreator {
 		 * @return the capacity/size for this menu
 		 */
 		@Override
-		public @NotNull Capacity createCapacity(MenuData data, Player opener) {
+		public @NotNull Capacity createCapacity(DataRegistry data, Player opener) {
 			return Capacity.ofRows(3);
 		}
 		
@@ -229,7 +229,7 @@ class SecondPage extends PageCreator {
 		 * @return the content of the menu to add (this includes items)
 		 */
 		@Override
-		public @NotNull Content createContent(MenuData data, Player opener, Capacity capacity) {
+		public @NotNull Content createContent(DataRegistry data, Player opener, Capacity capacity) {
 			return Content.empty(capacity);
 		}
 		
@@ -270,7 +270,7 @@ class SecondPage extends PageCreator {
 		
 	try {
 	  pagination.open(player);
-	} catch (Exception exception) {
+	} catch (PageDoesntExistException e) {
 	  //Pagination is empty
 	  player.sendMessage("There is no components or pages to display !!");
 	}
