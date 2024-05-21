@@ -24,14 +24,14 @@ You should stick to using a `MenuCreator`; it's an interface that defines the in
 
 Here's an example:
 ```java
-public class TestMenuCreator implements MenuCreator {
+public class TestMenu implements Menu {
 	/**
 	 * @param extraData the extra data for the menus (usually empty)
 	 * @param opener the player who is opening this menu
 	 * @return the title for this menu
 	 */
 	@Override
-	public @NotNull MenuTitle createTitle(MenuData extraData, Player opener) {
+	public @NotNull MenuTitle createTitle(DataRegistry extraData, Player opener) {
 		return MenuTitles.createModern("<red>My Title");
 	}
 	
@@ -41,7 +41,7 @@ public class TestMenuCreator implements MenuCreator {
 	 * @return the capacity/size for this menu
 	 */
 	@Override
-	public @NotNull Capacity createCapacity(MenuData extraData, Player opener) {
+	public @NotNull Capacity createCapacity(DataRegistry extraData, Player opener) {
 		return Capacity.ofRows(5);
 	}
 	
@@ -54,7 +54,7 @@ public class TestMenuCreator implements MenuCreator {
 	 * @return the content of the menu to add (this includes items)
 	 */
 	@Override
-	public @NotNull Content createContent(MenuData extraData, Player opener, Capacity capacity) {
+	public @NotNull Content createContent(DataRegistry extraData, Player opener, Capacity capacity) {
 		return Content.builder(capacity)
 			.setButton(0, Button.clickable(new ItemStack(Material.APPLE),(menu, clickEvent)-> {
 				opener.sendMessage("You have clicked on an apple !");
@@ -68,7 +68,7 @@ public class TestMenuCreator implements MenuCreator {
 Call the method `Lotus#openMenu`
 example >>
 ```java
-api.openMenu(player, new TestMenuCreator());
+api.openMenu(player, new TestMenu());
 ```
 
 ### More
