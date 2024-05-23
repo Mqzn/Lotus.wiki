@@ -123,9 +123,8 @@ Pagination pagination = Pagination.auto(api)
 
 try {
   pagination.open(player);
-} catch (Exception exception) {
+} catch (PageDoesntExistException e) {
   //Pagination is empty or something else happened
-  // you may check if exception is an instance of 'PaginationIsEmptyException' OR 'PageDoesntExistException' (the names are self explanatory)
   player.sendMessage("There is no components or pages to display !!");
 }
 ```
