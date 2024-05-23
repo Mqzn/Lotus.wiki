@@ -145,7 +145,7 @@ class FirstPage extends Page {
 		 * @return the title for this menu
 		 */
 		@Override
-		public @NotNull MenuTitle createTitle(MenuData data, Player opener) {
+		public @NotNull MenuTitle createTitle(DataRegistry extraData, Player opener) {
 			return MenuTitles.createModern("<green>First page");
 		}
 		
@@ -154,7 +154,7 @@ class FirstPage extends Page {
 		 * @return the capacity/size for this menu
 		 */
 		@Override
-		public @NotNull Capacity createCapacity(MenuData data, Player opener) {
+		public @NotNull Capacity createCapacity(DataRegistry extraData, Player opener) {
 			return Capacity.ofRows(4);
 		}
 		
@@ -166,7 +166,7 @@ class FirstPage extends Page {
 		 * @return the content of the menu to add (this includes items)
 		 */
 		@Override
-		public @NotNull Content createContent(MenuData data, Player opener, Capacity capacity) {
+		public @NotNull Content createContent(DataRegistry extraData, Player opener, Capacity capacity) {
 			return Content.builder(capacity)
 				.setButton(0, Button.empty(new ItemStack(Material.APPLE))).build();
 		}
