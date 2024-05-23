@@ -9,7 +9,7 @@ in your menu creator class as following:
 
 ```java
 @Override
-public @NotNull Content createContent(MenuData extraData, Player opener, Capacity capacity) {
+public @NotNull Content createContent(DataRegistry extraData, Player opener, Capacity capacity) {
   return Content.builder(capacity)
   .iterate(Slot.of(1), Direction.RIGHT, (content, currentSlot)-> {
     //TODO your stuff that will be repeated using the currentSlot input arg
