@@ -45,7 +45,7 @@ A page is an object that defines how pages are created and displayed
 by allowing you to edit the data that these pages hold
 example : 
 ```java
-static class PageExample extends Page {
+public final class PageExample extends Page {
 	
 	/**
 	 * @param opener the player who is opening this menu
