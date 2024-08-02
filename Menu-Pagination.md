@@ -54,7 +54,7 @@ public final class PageExample extends Page {
 	 * @return the title for this menu
 	 */
 	@Override
-	public @NotNull MenuTitle createTitle(DataRegistry data, Player opener) {
+	public @NotNull MenuTitle getTitle(DataRegistry data, Player opener) {
 		int index = data.getData("index");
 		return MenuTitles.createModern("<green>Page #" + (index+1));
 	}
@@ -64,7 +64,7 @@ public final class PageExample extends Page {
 	 * @return the capacity/size for this menu
 	 */
 	@Override
-	public @NotNull Capacity createCapacity(DataRegistry data, Player opener) {
+	public @NotNull Capacity getCapacity(DataRegistry data, Player opener) {
 		return Capacity.ofRows(4);
 	}
 	
@@ -76,7 +76,7 @@ public final class PageExample extends Page {
 	 * @return the content of the menu to add (this includes items)
 	 */
 	@Override
-	public @NotNull Content createContent(DataRegistry data, Player opener, Capacity capacity) {
+	public @NotNull Content getContent(DataRegistry data, Player opener, Capacity capacity) {
 		return Content.builder(capacity)
 		.setButton(0, Button.empty(new ItemStack(Material.APPLE))).build();
 	}
@@ -150,7 +150,7 @@ class FirstPage extends Page {
 		 * @return the title for this menu
 		 */
 		@Override
-		public @NotNull MenuTitle createTitle(DataRegistry extraData, Player opener) {
+		public @NotNull MenuTitle getTitle(DataRegistry extraData, Player opener) {
 			return MenuTitles.createModern("<green>First page");
 		}
 		
@@ -159,7 +159,7 @@ class FirstPage extends Page {
 		 * @return the capacity/size for this menu
 		 */
 		@Override
-		public @NotNull Capacity createCapacity(DataRegistry extraData, Player opener) {
+		public @NotNull Capacity getCapacity(DataRegistry extraData, Player opener) {
 			return Capacity.ofRows(4);
 		}
 		
@@ -171,7 +171,7 @@ class FirstPage extends Page {
 		 * @return the content of the menu to add (this includes items)
 		 */
 		@Override
-		public @NotNull Content createContent(DataRegistry extraData, Player opener, Capacity capacity) {
+		public @NotNull Content getContent(DataRegistry extraData, Player opener, Capacity capacity) {
 			return Content.builder(capacity)
 				.setButton(0, Button.empty(new ItemStack(Material.APPLE))).build();
 		}
@@ -217,7 +217,7 @@ class SecondPage extends Page {
 		 * @return the title for this menu
 		 */
 		@Override
-		public @NotNull MenuTitle createTitle(DataRegistry data, Player opener) {
+		public @NotNull MenuTitle getTitle(DataRegistry data, Player opener) {
 			return MenuTitles.createModern("<blue>Second page");
 		}
 		
@@ -226,7 +226,7 @@ class SecondPage extends Page {
 		 * @return the capacity/size for this menu
 		 */
 		@Override
-		public @NotNull Capacity createCapacity(DataRegistry data, Player opener) {
+		public @NotNull Capacity getCapacity(DataRegistry data, Player opener) {
 			return Capacity.ofRows(3);
 		}
 		
@@ -238,7 +238,7 @@ class SecondPage extends Page {
 		 * @return the content of the menu to add (this includes items)
 		 */
 		@Override
-		public @NotNull Content createContent(DataRegistry data, Player opener, Capacity capacity) {
+		public @NotNull Content getContent(DataRegistry data, Player opener, Capacity capacity) {
 			return Content.empty(capacity);
 		}
 		
