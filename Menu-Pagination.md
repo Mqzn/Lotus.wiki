@@ -191,14 +191,18 @@ class FirstPage extends Page {
 		@Override
 		public ItemStack nextPageItem(Player player) {
 			ItemStack item = new ItemStack(Material.ARROW);
-			item.editMeta((meta)-> meta.displayName(Component.text("Next page ->", NamedTextColor.GREEN)));
+                        ItemMeta meta = item.getItemMeta();
+                        meta.setDisplayName(ChatColor.GREEN + "Next page ->");
+                        item.setItemMeta(meta);
 			return item;
 		}
 		
 		@Override
 		public ItemStack previousPageItem(Player player) {
 			ItemStack item = new ItemStack(Material.ARROW);
-			item.editMeta((meta)-> meta.displayName(Component.text("<- Previous page", NamedTextColor.YELLOW)));
+                        ItemMeta meta = item.getItemMeta();
+                        meta.setDisplayName(ChatColor.YELLOW + "<- Previous page");
+                        item.setItemMeta(meta);
 			return item;
 		}
 	}
@@ -253,14 +257,18 @@ class SecondPage extends Page {
 		@Override
 		public ItemStack nextPageItem(Player player) {
 			ItemStack item = new ItemStack(Material.ARROW);
-			item.editMeta((meta)-> meta.displayName(Component.text("Next page ->", NamedTextColor.GREEN)));
+                        ItemMeta meta = item.getItemMeta();
+                        meta.setDisplayName(ChatColor.GREEN + "Next page ->");
+                        item.setItemMeta(meta);
 			return item;
 		}
 		
 		@Override
 		public ItemStack previousPageItem(Player player) {
 			ItemStack item = new ItemStack(Material.ARROW);
-			item.editMeta((meta)-> meta.displayName(Component.text("<- Previous page", NamedTextColor.YELLOW)));
+                        ItemMeta meta = item.getItemMeta();
+                        meta.setDisplayName(ChatColor.YELLOW + "<- Previous page");
+                        item.setItemMeta(meta);
 			return item;
 		}
 }
