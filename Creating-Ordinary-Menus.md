@@ -31,7 +31,7 @@ public class TestMenu implements Menu {
 	 * @return the title for this menu
 	 */
 	@Override
-	public @NotNull MenuTitle createTitle(DataRegistry extraData, Player opener) {
+	public @NotNull MenuTitle getTitle(DataRegistry extraData, Player opener) {
 		return MenuTitles.createModern("<red>My Title");
 	}
 	
@@ -41,7 +41,7 @@ public class TestMenu implements Menu {
 	 * @return the capacity/size for this menu
 	 */
 	@Override
-	public @NotNull Capacity createCapacity(DataRegistry extraData, Player opener) {
+	public @NotNull Capacity getCapacity(DataRegistry extraData, Player opener) {
 		return Capacity.ofRows(5);
 	}
 	
@@ -54,7 +54,7 @@ public class TestMenu implements Menu {
 	 * @return the content of the menu to add (this includes items)
 	 */
 	@Override
-	public @NotNull Content createContent(DataRegistry extraData, Player opener, Capacity capacity) {
+	public @NotNull Content getContent(DataRegistry extraData, Player opener, Capacity capacity) {
 		return Content.builder(capacity)
 			.setButton(0, Button.clickable(new ItemStack(Material.APPLE),(menu, clickEvent)-> {
 				opener.sendMessage("You have clicked on an apple !");
