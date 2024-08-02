@@ -12,7 +12,7 @@ public class Test extends JavaPlugin {
 	
    @Override
    public void onEnable() {
-     api = new Lotus(this);
+     api = new Lotus(this, EventPriority.NORMAL);
    }
 
 }
