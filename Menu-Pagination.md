@@ -1,5 +1,5 @@
 ## What's a pagination
-A Pagination is a container of 1 or more menus , and we call these menus `pages` 
+A Pagination is a container of one or more menus , and we call these menus `pages` 
 it's used for storing large number of items or may have other purposes.
 
 ## Types of pagination 
@@ -212,3 +212,4 @@ public final class ExamplePlainPage extends Page {
 ```
 
 #### Result 
+![example-plain-pagination](https://github.com/user-attachments/assets/fb98634e-553b-46b8-ade3-9836f28335fd)
