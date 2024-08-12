@@ -102,7 +102,7 @@ public final class ExampleMenu implements Menu {
 Call the method `Lotus#openMenu`
 example >>
 ```java
-api.openMenu(player, new TestMenu());
+api.openMenu(player, new ExampleMenu());
 ```
 
 ### Result
