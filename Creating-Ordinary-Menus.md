@@ -69,14 +69,14 @@ public final class ExampleMenu implements Menu {
 		Button borderPane = Button.clickable(
 				ItemBuilder.legacy(Material.STAINED_GLASS_PANE, 1, (short) 5).build(),
 				ButtonClickAction.plain((menuView, event) -> {
-					event.setCancelled(true);
-					//we want nothing to happen here
-					menuView.updateButton(event.getSlot(), (button)-> {
-                        assert button.getItem() != null;
-                        var item = button.getItem();
-						item.setDurability((short)6);
-						button.setItem(item);
+					  event.setCancelled(true);
+					  menuView.updateButton(event.getSlot(), (button)-> {
+                                          assert button.getItem() != null;
+                                          var item = button.getItem();
+					  item.setDurability((short)6);
+					  button.setItem(item);
 					});
+
 				})
 		);
 
