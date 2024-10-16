@@ -45,12 +45,24 @@ by allowing you to edit the data that these pages hold
 example : 
 ```java
 public class ExampleAutoPage extends Page {
- 
+
+
+    /**
+     * The range of button-filling of {@link PageComponent}
+     * this page should have
+     *
+     * @param capacity the capacity for the page
+     * @param opener   opener of this pagination
+     * @return The range of button-filling of {@link PageComponent}
+     * @see FillRange
+     */
     @Override
-    public int getPageButtonsCount(@Nullable PageView pageView, Player player) {
-        return 12;
+    public FillRange getFillRange(Capacity capacity, Player opener) {
+        return FillRange.start(capacity) //here, the start is 0 automatically
+            .end(Slot.of(12))
+            .except(Slot.of(0));
     }
- 
+
     @Override
     public ItemStack nextPageItem(Player player) {
         return ItemBuilder.legacy(Material.PAPER)
@@ -73,7 +85,9 @@ public class ExampleAutoPage extends Page {
     @Override
     public @NotNull MenuTitle getTitle(DataRegistry dataRegistry, Player player) {
         int index = dataRegistry.getData("index");
-        return MenuTitles.createModern("<gold>Example Page #" + (index+1));
+        Pagination pagination = dataRegistry.getData("pagination");
+        int max = pagination.getMaximumPages();
+        return MenuTitles.createModern("<gold>Example Page " + (index+1) + "/" + max);
     }
  
     @Override
@@ -85,21 +99,6 @@ public class ExampleAutoPage extends Page {
     public @NotNull Content getContent(DataRegistry dataRegistry, Player player, Capacity capacity) {
         var builder = Content
                 .builder(capacity);
-        var button = Button.clickable(ItemBuilder.legacy(Material.STAINED_GLASS_PANE, 1, (short) 5)
-                .setDisplay("Hi")
-                .build(),
-                (menuView, inventoryClickEvent) -> inventoryClickEvent.setCancelled(true));
-
-        TextLayoutPane pane = new TextLayoutPane(
-                capacity,
-                TextLayout.builder().set('#', button).build(),
-                "#########",
-                "#       #",
-                "#       #",
-                "#########"
-        );
-
-        builder = builder.applyPane(pane);
         return builder.build();
     }
 }
