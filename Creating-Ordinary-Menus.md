@@ -25,14 +25,7 @@ You should stick to using a `Menu`; it's an interface that defines the informati
 Here's an example:
 ```java
 public final class ExampleMenu implements Menu {
-
-	private final ItemStack[] fruits =  {
-			  ItemBuilder.legacy(Material.APPLE).build(),
-			  ItemBuilder.legacy(Material.CARROT_ITEM).build(),
-			  ItemBuilder.legacy(Material.GOLDEN_APPLE).build(),
-			  ItemBuilder.legacy(Material.GOLDEN_CARROT).build()
-	};
-	private int index = 0;
+	
 	/**
 	 * @return The unique name for this menu
 	 */
@@ -72,28 +65,32 @@ public final class ExampleMenu implements Menu {
 	@Override
 	public @NotNull Content getContent(DataRegistry extraData,
 	                                   Player opener, Capacity capacity) {
+
 		Button borderPane = Button.clickable(
-				  ItemBuilder.legacy(Material.STAINED_GLASS_PANE, 1, (short)5).build(),
-				  (menuView, event)-> {
-					  event.setCancelled(true);
-					  //we want nothing to happen here
-				  }
+				ItemBuilder.legacy(Material.STAINED_GLASS_PANE, 1, (short) 5).build(),
+				ButtonClickAction.plain((menuView, event) -> {
+					event.setCancelled(true);
+					//we want nothing to happen here
+					menuView.updateButton(event.getSlot(), (button)-> {
+                        assert button.getItem() != null;
+                        var item = button.getItem();
+						item.setDurability((short)6);
+						button.setItem(item);
+					});
+				})
 		);
-		Button transformingFruit = Button.transformerItem(fruits[0], (menuView, event)-> {
-			event.setCancelled(true);
-			index++;
-			if(index >= fruits.length) {
-				index = 0;
-			}
-			return fruits[index];
-		});
 
 		return Content.builder(capacity)
-				  .apply(content -> {
-					  content.fill(transformingFruit);
-					  content.fillBorder(borderPane);
-				  })
-				  .build();
+				.iterate(Slot.of(10), Slot.of(16), Direction.RIGHT, ((content, slot) -> {
+					content.setButton(slot, borderPane);
+				}))
+				.build();
+	}
+	
+	@Override
+	public void onClick(MenuView<?> playerMenuView, InventoryClickEvent event) {
+		//happens after button click is executed
+		event.setCancelled(true);
 	}
 }
 ```
