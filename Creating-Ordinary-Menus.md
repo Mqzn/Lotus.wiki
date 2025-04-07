@@ -1,5 +1,5 @@
 ## Perquisites 
-Lotus depends on java 17 to operate. make sure you have those before we begin
+Lotus depends on java 8 to operate. make sure you have those before we begin
 
 ## Initializing Lotus API
 You must create a `Lotus` instance in your `onEnable()`
