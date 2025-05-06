@@ -71,7 +71,6 @@ public final class ExampleMenu implements Menu {
                 .setDisplay("&r").build(),
             ButtonClickAction.plain((menuView, event) -> {
                 event.setCancelled(true);
-                //we want nothing to happen here
                 menuView.updateButton(event.getSlot(), (button) -> {
                     assert button.getItem() != null;
                     var item = button.getItem();
