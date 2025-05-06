@@ -12,7 +12,7 @@ public class Test extends JavaPlugin {
 	
    @Override
    public void onEnable() {
-     api = Lotus.load(this); //or you can use the other Lotus#load method to specify EventPriority for onClick event
+     api = Lotus.load(this);
    }
 
 }
