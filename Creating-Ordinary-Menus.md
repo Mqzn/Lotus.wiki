@@ -51,7 +51,7 @@ public final class ExampleMenu implements Menu {
      */
     @Override
     public @NotNull Capacity getCapacity(DataRegistry extraData, Player opener) {
-        return Capacity.ofRows(3);//Alternative approach: Capacity.ofRows(3)
+        return Capacity.ofRows(3);//Alternative approach: Capacity.of(27)
     }
 
     /**
